@@ -1,0 +1,161 @@
+'use client';
+import { useState } from 'react';
+
+const quizzes = [
+  {
+    id: 1,
+    question: "Which of the following is a rational number?",
+    options: ["√2", "3/4", "π", "√3"],
+    answer: "3/4",
+  },
+  {
+    id: 2,
+    question: "Which of these fractions is rational?",
+    options: ["0.1010010001...", "1/7", "√5", "π"],
+    answer: "1/7",
+  },
+  {
+    id: 3,
+    question: "Which number is irrational?",
+    options: ["7/3", "√2", "0.25", "5"],
+    answer: "√2",
+  },
+  {
+    id: 4,
+    question: "Which of these numbers is irrational?",
+    options: ["√16", "√18", "3/4", "8"],
+    answer: "√18",
+  },
+  {
+    id: 5,
+    question: "Which number is real?",
+    options: ["2 + 3i", "-5", "√-1", "3i"],
+    answer: "-5",
+  },
+  {
+    id: 6,
+    question: "Which of these is a real number?",
+    options: ["0", "i", "2i", "1 + i"],
+    answer: "0",
+  },
+  {
+    id: 7,
+    question: "Which of the following is a complex number?",
+    options: ["4", "3 + 2i", "√5", "0.5"],
+    answer: "3 + 2i",
+  },
+  {
+    id: 8,
+    question: "Identify the complex number:",
+    options: ["7", "5i", "-3 + i", "1/2"],
+    answer: "-3 + i",
+  },
+  {
+    id: 9,
+    question: "Which is a rational number?",
+    options: ["0.333...", "π", "√2", "e"],
+    answer: "0.333...",
+  },
+  {
+    id: 10,
+    question: "Identify the irrational number:",
+    options: ["9/4", "√3", "2", "1/2"],
+    answer: "√3",
+  },
+  {
+    id: 11,
+    question: "Which of the following is real?",
+    options: ["-2", "3i", "i", "2 + i"],
+    answer: "-2",
+  },
+  {
+    id: 12,
+    question: "Select the complex number:",
+    options: ["5", "2 + 0i", "-1 + 4i", "7"],
+    answer: "-1 + 4i",
+  },
+  {
+    id: 13,
+    question: "Choose the rational number:",
+    options: ["1/8", "√7", "π", "√2"],
+    answer: "1/8",
+  },
+  {
+    id: 14,
+    question: "Identify the irrational number:",
+    options: ["11/3", "√11", "0.25", "2"],
+    answer: "√11",
+  },
+  {
+    id: 15,
+    question: "Which number is real?",
+    options: ["-5", "3i", "2 + i", "i"],
+    answer: "-5",
+  },
+];
+
+export default function QuizzesPage() {
+  const [current, setCurrent] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [showScore, setShowScore] = useState(false);
+
+  const handleOptionClick = (option) => {
+    setSelected(option);
+    if (option === quizzes[current].answer) {
+      setScore(score + 1);
+    }
+  };
+
+  const handleNext = () => {
+    if (current + 1 < quizzes.length) {
+      setCurrent(current + 1);
+      setSelected(null);
+    } else {
+      setShowScore(true);
+    }
+  };
+
+  if (showScore) {
+    return (
+      <div className="p-6">
+        <h1 className="text-3xl font-bold mb-4">Quiz Completed!</h1>
+        <p className="text-xl">Your Score: {score} / {quizzes.length}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 max-w-xl mx-auto bg-white rounded shadow">
+      <h2 className="text-2xl font-bold mb-4">
+        Question {current + 1} of {quizzes.length}
+      </h2>
+      <p className="mb-4">{quizzes[current].question}</p>
+      <div className="flex flex-col gap-3">
+        {quizzes[current].options.map((option) => (
+          <button
+            key={option}
+            onClick={() => handleOptionClick(option)}
+            className={`p-2 rounded border ${
+              selected === option
+                ? option === quizzes[current].answer
+                  ? "bg-green-500 text-white"
+                  : "bg-red-500 text-white"
+                : "bg-gray-100"
+            }`}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      {selected && (
+        <button
+          onClick={handleNext}
+          className="mt-4 p-2 bg-blue-600 text-white rounded"
+        >
+          Next Question
+        </button>
+      )}
+    </div>
+  );
+}
